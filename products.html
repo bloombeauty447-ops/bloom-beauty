@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOOM BEAUTY — Collections et Produits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-banner {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 64px 6% 52px;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            line-height: 1.12;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .page-banner p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .catalog-wrapper {
+            padding: 64px 6% 88px;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            border: 1px solid var(--border-subtle);
+            padding: 11px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+        }
+
+        .filter-btn.active {
+            background-color: var(--accent-rose);
+            border-color: var(--accent-rose);
+            color: #ffffff;
+        }
+
+        .cart-summary-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-subtle);
+            padding: 16px 22px;
+            margin-bottom: 44px;
+        }
+
+        .cart-total-label {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .cart-go-link {
+            color: var(--accent-rose);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px rgba(28, 22, 24, 0.06);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .product-body h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .product-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--accent-rose);
+            color: #ffffff;
+            border: 1px solid var(--accent-rose);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.25s ease;
+        }
+
+        .add-cart-btn:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 960px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bandeau d'annonce supérieur -->
+    <div class="announcement-bar">
+        Livraison offerte dès 120 DT d'achat • Nouvelle Collection Automne-Hiver
+    </div>
+
+    <!-- En-tête principal et barre de navigation -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">BLOOM BEAUTY</a>
+        <nav aria-label="Navigation principale">
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="products.html" class="active">Collections</a></li>
+                <li><a href="panier.html">Panier</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="panier.html" class="header-cta">Panier</a>
+    </header>
+
+    <!-- Bannière de la page collections -->
+    <section class="page-banner">
+        <span class="eyebrow">CATALOGUE EXCLUSIF</span>
+        <h1>Nos collections maquillage</h1>
+        <p>
+            Des créations pensées avec soin pour sublimer chaque carnation avec élégance,
+            confort et tenue longue durée.
+        </p>
+    </section>
+
+    <!-- Catalogue et filtres par catégorie -->
+    <main class="catalog-wrapper">
+        <div class="filter-bar" role="group" aria-label="Filtrer par catégorie">
+            <button type="button" class="filter-btn active" onclick="filterItems('all', this)">Tout (6)</button>
+            <button type="button" class="filter-btn" onclick="filterItems('levres', this)">Lèvres</button>
+            <button type="button" class="filter-btn" onclick="filterItems('yeux', this)">Yeux</button>
+            <button type="button" class="filter-btn" onclick="filterItems('teint', this)">Teint</button>
+        </div>
+
+        <!-- Affichage du total calculé -->
+        <div class="cart-summary-bar">
+            <span class="cart-total-label" id="cartTotalDisplay">Total du panier : 0 DT</span>
+            <a href="panier.html" class="cart-go-link">Voir le panier</a>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <article class="product-card" data-category="levres" data-id="rouge-velours-absolu" data-name="Rouge Velours Absolu" data-price="35" data-image="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=85">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=85" alt="Rouge Velours Absolu">
+                <div class="product-body">
+                    <div class="product-top">
+                        <span class="product-cat">Lèvres</span>
+                        <span class="product-price">35 DT</span>
+                    </div>
+                    <h2>Rouge Velours Absolu</h2>
+                    <p>Texture crémeuse au fini poudré délicat pour un confort durable sans dessèchement.</p>
+                    <button type="button" class="add-cart-btn">Ajouter au panier</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="levres" data-id="gloss-eclat-rose" data-name="Gloss Éclat Rosé" data-price="28" data-image="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85" alt="Gloss Éclat Rosé">
+                <div class="product-body">
+                    <div class="product-top">
+                        <span class="product-cat">Lèvres</span>
+                        <span class="product-price">28 DT</span>
+                    </div>
+                    <h2>Gloss Éclat Rosé</h2>
+                    <p>Brillance miroir subtile et hydratation souple pour rehausser la couleur naturelle.</p>
+                    <button type="button" class="add-cart-btn">Ajouter au panier</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="yeux" data-id="palette-lumiere-doree" data-name="Palette Lumière Dorée" data-price="58" data-image="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85" alt="Palette Lumière Dorée">
+                <div class="product-body">
+                    <div class="product-top">
+                        <span class="product-cat">Yeux</span>
+                        <span class="product-price">58 DT</span>
+                    </div>
+                    <h2>Palette Lumière Dorée</h2>
+                    <p>Association de teintes chaudes mates et nacrées faciles à estomper de jour comme de nuit.</p>
+                    <button type="button" class="add-cart-btn">Ajouter au panier</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="yeux" data-id="mascara-volume-intense" data-name="Mascara Volume Intense" data-price="32" data-image="https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=700&q=85">
+                <img src="https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=700&q=85" alt="Mascara Volume Intense">
+                <div class="product-body">
+                    <div class="product-top">
+                        <span class="product-cat">Yeux</span>
+                        <span class="product-price">32 DT</span>
+                    </div>
+                    <h2>Mascara Volume Intense</h2>
+                    <p>Définition précise et galbe affirmé dès le premier passage pour un regard ouvert.</p>
+                    <button type="button" class="add-cart-btn">Ajouter au panier</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="teint" data-id="blush-rose-naturel" data-name="Blush Rosé Naturel" data-price="29" data-image="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85" alt="Blush Rosé Naturel">
+                <div class="product-body">
+                    <div class="product-top">
+                        <span class="product-cat">Teint</span>
+                        <span class="product-price">29 DT</span>
+                    </div>
+                    <h2>Blush Rosé Naturel</h2>
+                    <p>Effet bonne mine frais et modulable qui se fond harmonieusement sur les pommettes.</p>
+                    <button type="button" class="add-cart-btn">Ajouter au panier</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="teint" data-id="voile-de-teint-eclat" data-name="Voile de Teint Éclat" data-price="65" data-image="https://images.unsplash.com/photo-1599733594230-6b823276abcc?auto=format&fit=crop&w=700&q=85">
+                <img src="https://images.unsplash.com/photo-1599733594230-6b823276abcc?auto=format&fit=crop&w=700&q=85" alt="Voile de Teint Éclat">
+                <div class="product-body">
+                    <div class="product-top">
+                        <span class="product-cat">Teint</span>
+                        <span class="product-price">65 DT</span>
+                    </div>
+                    <h2>Voile de Teint Éclat</h2>
+                    <p>Texture fluide légère offrant un fini naturel, unifié et lumineux tout au long de la journée.</p>
+                    <button type="button" class="add-cart-btn">Ajouter au panier</button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="luxury-footer">
+        <div class="footer-cols">
+            <div>
+                <div class="footer-brand">BLOOM BEAUTY</div>
+                <p>Maison de maquillage et essentiels beauté au design intemporel.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Collections</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="products.html?cat=levres">Lèvres et Gloss</a></li>
+                    <li><a href="products.html?cat=yeux">Palettes et Regard</a></li>
+                    <li><a href="products.html?cat=teint">Teint et Lumière</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            © 2026 BLOOM BEAUTY — Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Filtrage, calcul du total et redirection vers panier.html -->
+    <script>
+        const CART_STORAGE_KEY = 'bloom_beauty_cart';
+        const TOTAL_STORAGE_KEY = 'bloom_beauty_cart_total';
+        const FREE_DELIVERY_MIN = 120;
+        const DELIVERY_FEE = 7;
+
+        function filterItems(category, clickedBtn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            } else {
+                const targetBtn = Array.from(buttons).find(btn =>
+                    btn.getAttribute('onclick')?.includes('${category}')
+                );
+                if (targetBtn) {
+                    targetBtn.classList.add('active');
+                }
+            }
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const matches = category === 'all' || card.dataset.category === category;
+                card.style.display = matches ? 'flex' : 'none';
+            });
+        }
+
+        function readCart() {
+            try {
+                const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveCart(items) {
+            try {
+                window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+            } catch (error) {
+                // Ignorer si indisponible
+            }
+        }
+
+        function computeTotal(items) {
+            if (!Array.isArray(items) || items.length === 0) return 0;
+            const subtotal = items.reduce((sum, item) => {
+                const price = Number(item.price);
+                const qty = parseInt(item.qty, 10);
+                if (Number.isFinite(price) && price > 0 && Number.isInteger(qty) && qty > 0) {
+                    return sum + price * qty;
+                }
+                return sum;
+            }, 0);
+            const delivery = subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+            return subtotal + delivery;
+        }
+
+        function renderCartTotal() {
+            const totalEl = document.getElementById('cartTotalDisplay');
+            if (!totalEl) return;
+            totalEl.textContent = Total du panier : ${computeTotal(readCart())} DT;
+        }
+
+        function addAndGoToPanier(btn) {
+            const card = btn.closest('.product-card');
+            if (!card) return;
+
+            const titleEl = card.querySelector('h2');
+            const priceEl = card.querySelector('.product-price');
+            const imgEl = card.querySelector('img');
+
+            const name = (card.dataset.name || titleEl?.textContent || 'Produit').trim();
+            const rawPrice = card.dataset.price || priceEl?.textContent || '0';
+            const price = Number(String(rawPrice).replace(/[^0-9.]/g, '')) || 0;
+            const id = (card.dataset.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-')).trim();
+            const category = (card.dataset.category || 'Beauté').trim();
+            const image = (card.dataset.image || imgEl?.getAttribute('src') || '').trim();
+
+            const cart = readCart();
+            const existingIndex = cart.findIndex(item => item.id === id);
+
+            if (existingIndex !== -1) {
+                cart[existingIndex].qty = (parseInt(cart[existingIndex].qty, 10) || 1) + 1;
+            } else {
+                cart.push({ id, name, category, price, qty: 1, image });
+            }
+
+            saveCart(cart);
+            const total = computeTotal(cart);
+
+            try {
+                window.localStorage.setItem(TOTAL_STORAGE_KEY, String(total));
+            } catch (error) {
+                // Ignorer si indisponible
+            }
+
+            window.location.href = 'panier.html';
+        }
+
+        document.addEventListener('click', event => {
+            const btn = event.target.closest('.add-cart-btn');
+            if (!btn) return;
+            event.preventDefault();
+            addAndGoToPanier(btn);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const catParam = (params.get('cat') || '').toLowerCase();
+            if (['levres', 'yeux', 'teint'].includes(catParam)) {
+                filterItems(catParam, null);
+            }
+            renderCartTotal();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOOM BEAUTY — Mon Panier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ambiance éditoriale calme, chaleureuse et raffinée */
+        .page-banner {
+            background: linear-gradient(180deg, #fcf8f5 0%, #f4ece4 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 68px 6% 54px;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            line-height: 1.14;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .page-banner p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .cart-section {
+            padding: 64px 6% 96px;
+            background-color: var(--bg-cream);
+        }
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .cart-column {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .cart-panel,
+        .add-order-panel,
+        .summary-box {
+            background-color: #ffffff;
+            border: 1px solid #ebe2da;
+            padding: 28px 32px;
+        }
+
+        .cart-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #efe7df;
+        }
+
+        .cart-panel-header h2,
+        .add-order-panel h2,
+        .summary-box h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .add-order-panel h2,
+        .summary-box h2 {
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #efe7df;
+        }
+
+        .cart-items-count {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .add-order-form {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 0.7fr auto;
+            gap: 14px;
+            align-items: end;
+        }
+
+        .cart-row {
+            display: grid;
+            grid-template-columns: 92px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f2eae2;
+        }
+
+        .cart-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .cart-row img {
+            width: 92px;
+            height: 108px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #ebe2da;
+            background-color: #fcf8f5;
+        }
+
+        .cart-details h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .cart-category-line {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .cart-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .quantity-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #e5dad2;
+            background-color: #fcf8f5;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quantity-btn:hover {
+            color: var(--accent-rose);
+        }
+
+        .quantity-text {
+            min-width: 28px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .delete-item-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .delete-item-btn:hover {
+            color: var(--accent-rose);
+        }
+
+        .cart-line-total {
+            text-align: right;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            min-width: 80px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .summary-grand-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #ebe2da;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .delivery-info {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background-color: #fcf8f5;
+            border: 1px solid #efe7df;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .added-total-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background-color: #fbf6f2;
+            border-left: 3px solid var(--accent-rose);
+            color: var(--text-dark);
+            font-size: 0.86rem;
+            line-height: 1.55;
+            display: none;
+        }
+
+        .added-total-box.visible {
+            display: block;
+        }
+
+        .order-form {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .field-group input,
+        .field-group select {
+            padding: 11px 13px;
+            border: 1px solid #e5dad2;
+            background-color: #fcf8f5;
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus {
+            outline: none;
+            border-color: var(--accent-rose);
+            background-color: #ffffff;
+        }
+
+        .add-order-btn {
+            padding: 12px 18px;
+            background-color: var(--text-dark);
+            color: #ffffff;
+            border: 1px solid var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: opacity 0.25s ease;
+        }
+
+        .add-order-btn:hover {
+            opacity: 0.9;
+        }
+
+        .submit-order-btn {
+            width: 100%;
+            padding: 14px 22px;
+            background-color: var(--accent-rose);
+            color: #ffffff;
+            border: 1px solid var(--accent-rose);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.25s ease;
+        }
+
+        .submit-order-btn:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .submit-order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .continue-shopping-btn {
+            display: block;
+            text-align: center;
+            padding: 12px 20px;
+            border: 1px solid #e5dad2;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .continue-shopping-btn:hover {
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+        }
+
+        .confirmation-banner {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background-color: #fbf6f2;
+            border-left: 3px solid var(--accent-rose);
+            color: var(--text-dark);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            display: none;
+        }
+
+        .confirmation-banner.visible {
+            display: block;
+        }
+
+        .empty-cart-box {
+            text-align: center;
+            padding: 42px 16px;
+        }
+
+        .empty-cart-box h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-cart-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 960px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .add-order-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .page-banner h1 {
+                font-size: 2.55rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .add-order-form {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-row {
+                grid-template-columns: 76px 1fr;
+            }
+
+            .cart-row img {
+                width: 76px;
+                height: 90px;
+            }
+
+            .cart-line-total {
+                grid-column: 1 / -1;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bandeau d'annonce supérieur -->
+    <div class="announcement-bar">
+        Livraison offerte dès 120 DT d'achat • Nouvelle Collection Automne-Hiver
+    </div>
+
+    <!-- En-tête principal et barre de navigation -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">BLOOM BEAUTY</a>
+        <nav aria-label="Navigation principale">
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="products.html">Collections</a></li>
+                <li><a href="panier.html" class="active">Panier</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="products.html" class="header-cta">Boutique</a>
+    </header>
+
+    <!-- Bannière éditoriale du panier -->
+    <section class="page-banner">
+        <span class="eyebrow">VOTRE SÉLECTION</span>
+        <h1>Mon panier</h1>
+        <p>
+            Ajoutez votre commande au panier, consultez le total mis à jour et accédez
+            directement à nos collections.
+        </p>
+    </section>
+
+    <!-- Zone principale du panier -->
+    <main class="cart-section">
+        <div class="cart-grid">
+            <div class="cart-column">
+                <!-- Bloc Ajouter une commande -->
+                <section class="add-order-panel" aria-label="Ajouter une commande">
+                    <h2>Ajouter une commande</h2>
+                    <form class="add-order-form" id="addOrderForm">
+                        <div class="field-group">
+                            <label for="orderProductSelect">Produit</label>
+                            <select id="orderProductSelect" name="orderProductSelect">
+                                <option value="rouge-velours-absolu">Rouge Velours Absolu (35 DT)</option>
+                                <option value="gloss-eclat-rose">Gloss Éclat Rosé (28 DT)</option>
+                                <option value="palette-lumiere-doree">Palette Lumière Dorée (58 DT)</option>
+                                <option value="fards-regard-velours">Fards Regard Velours (46 DT)</option>
+                                <option value="blush-rose-naturel">Blush Rosé Naturel (29 DT)</option>
+                                <option value="voile-de-teint-eclat">Voile de Teint Éclat (65 DT)</option>
+                                <option value="eyeliner-precision-noir">Eyeliner Précision Noir (34 DT)</option>
+                                <option value="fond-de-teint-satine">Fond de Teint Satiné (68 DT)</option>
+                                <option value="ecran-solaire-invisible">Écran Solaire Invisible SPF 50+ (54 DT)</option>
+                                <option value="concealer-eclat-cernes">Concealer Éclat Cernes (39 DT)</option>
+                                <option value="mascara-volume-intense">Mascara Volume Intense (36 DT)</option>
+                                <option value="brume-fixatrice-eclat">Brume Fixatrice Éclat (42 DT)</option>
+                                <option value="base-lissante-primer">Base Lissante Primer (44 DT)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="orderNoteInput">Teinte / Note</label>
+                            <input type="text" id="orderNoteInput" name="orderNoteInput" placeholder="Ex. : Rose poudré">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="orderQtyInput">Quantité</label>
+                            <input type="number" id="orderQtyInput" name="orderQtyInput" min="1" max="20" value="1" required>
+                        </div>
+
+                        <button type="submit" class="add-order-btn">Ajouter une commande</button>
+                    </form>
+                </section>
+
+                <!-- Liste des articles dans le panier -->
+                <section class="cart-panel" aria-label="Articles du panier">
+                    <div class="cart-panel-header">
+                        <h2>Articles sélectionnés</h2>
+                        <span class="cart-items-count" id="cartItemsCount">0 article</span>
+                    </div>
+                    <div id="cartItemsList"></div>
+                </section>
+            </div>
+
+            <!-- Résumé et validation -->
+            <aside class="summary-box" aria-label="Résumé de la commande">
+                <h2>Résumé</h2>
+                <div class="summary-row">
+                    <span>Sous-total</span>
+                    <span id="subtotalValue">0 DT</span>
+                </div>
+                <div class="summary-row">
+                    <span>Livraison</span>
+                    <span id="shippingValue">0 DT</span>
+                </div>
+                <div class="summary-grand-total">
+                    <span>Total estimé</span>
+                    <span id="totalValue">0 DT</span>
+                </div>
+
+                <div class="delivery-info" id="deliveryInfo">
+                    Livraison offerte dès 120 DT d'achat.
+                </div>
+
+                <div class="added-total-box" id="addedTotalBox"></div>
+
+                <form class="order-form" id="orderForm">
+                    <div class="field-group">
+                        <label for="customerName">Nom complet</label>
+                        <input type="text" id="customerName" name="customerName" placeholder="Votre nom et prénom" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="customerPhone">Téléphone</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" placeholder="Ex. : 20 000 000" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="customerCity">Ville / Adresse</label>
+                        <input type="text" id="customerCity" name="customerCity" placeholder="Ville, quartier ou adresse de livraison" required>
+                    </div>
+
+                    <button type="submit" class="submit-order-btn" id="submitOrderBtn">Valider la commande</button>
+                    <a href="products.html" class="continue-shopping-btn">Continuer vers Collections</a>
+                </form>
+
+                <div class="confirmation-banner" id="confirmationBanner">
+                    Votre commande a bien été enregistrée. Notre équipe préparera votre sélection avec soin.
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="luxury-footer">
+        <div class="footer-cols">
+            <div>
+                <div class="footer-brand">BLOOM BEAUTY</div>
+                <p>Maison de maquillage et essentiels beauté au design intemporel.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Collections</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="products.html?cat=levres">Lèvres et Gloss</a></li>
+                    <li><a href="products.html?cat=yeux">Palettes et Regard</a></li>
+                    <li><a href="products.html?cat=teint">Teint et Lumière</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            © 2026 BLOOM BEAUTY — Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Gestion complète du panier, calcul du total et redirection vers Collections -->
+    <script>
+        const CART_STORAGE_KEY = 'bloom_beauty_cart';
+        const LAST_TOTAL_KEY = 'bloom_beauty_last_added_total';
+        const FREE_DELIVERY_MIN = 120;
+        const DELIVERY_FEE = 7;
+
+        const catalogProducts = {
+            'rouge-velours-absolu': {
+                name: 'Rouge Velours Absolu',
+                category: 'Lèvres',
+                price: 35,
+                image: 'https://images.pexels.com/photos/2533266/pexels-photo-2533266.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'gloss-eclat-rose': {
+                name: 'Gloss Éclat Rosé',
+                category: 'Lèvres',
+                price: 28,
+                image: 'https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'palette-lumiere-doree': {
+                name: 'Palette Lumière Dorée',
+                category: 'Yeux',
+                price: 58,
+                image: 'https://images.pexels.com/photos/2113855/pexels-photo-2113855.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'fards-regard-velours': {
+                name: 'Fards Regard Velours',
+                category: 'Yeux',
+                price: 46,
+                image: 'https://images.pexels.com/photos/3373736/pexels-photo-3373736.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'blush-rose-naturel': {
+                name: 'Blush Rosé Naturel',
+                category: 'Teint',
+                price: 29,
+                image: 'https://images.pexels.com/photos/2688970/pexels-photo-2688970.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'voile-de-teint-eclat': {
+                name: 'Voile de Teint Éclat',
+                category: 'Teint',
+                price: 65,
+                image: 'https://images.pexels.com/photos/3762464/pexels-photo-3762464.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'eyeliner-precision-noir': {
+                name: 'Eyeliner Précision Noir',
+                category: 'Eyeliner',
+                price: 34,
+                image: 'https://images.pexels.com/photos/2688962/pexels-photo-2688962.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'fond-de-teint-satine': {
+                name: 'Fond de Teint Satiné',
+                category: 'Fond de teint',
+                price: 68,
+                image: 'https://images.pexels.com/photos/3685538/pexels-photo-3685538.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'ecran-solaire-invisible': {
+                name: 'Écran Solaire Invisible SPF 50+',
+                category: 'Écran solaire',
+                price: 54,
+                image: 'https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'concealer-eclat-cernes': {
+                name: 'Concealer Éclat Cernes',
+                category: 'Concealer',
+                price: 39,
+                image: 'https://images.pexels.com/photos/3735657/pexels-photo-3735657.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'mascara-volume-intense': {
+                name: 'Mascara Volume Intense',
+                category: 'Mascara',
+                price: 36,
+                image: 'https://images.pexels.com/photos/2536064/pexels-photo-2536064.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'brume-fixatrice-eclat': {
+                name: 'Brume Fixatrice Éclat',
+                category: 'Fixateur',
+                price: 42,
+                image: 'https://images.pexels.com/photos/3785147/pexels-photo-3785147.jpeg?auto=compress&cs=tinysrgb&w=900'
+            },
+            'base-lissante-primer': {
+                name: 'Base Lissante Primer',
+                category: 'Primer',
+                price: 44,
+                image: 'https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=900'
+            }
+        };
+
+        const starterCart = [
+            {
+                id: 'rouge-velours-absolu::standard',
+                name: 'Rouge Velours Absolu',
+                category: 'Lèvres',
+                note: '',
+                price: 35,
+                qty: 1,
+                image: catalogProducts['rouge-velours-absolu'].image
+            },
+            {
+                id: 'voile-de-teint-eclat::standard',
+                name: 'Voile de Teint Éclat',
+                category: 'Teint',
+                note: '',
+                price: 65,
+                qty: 1,
+                image: catalogProducts['voile-de-teint-eclat'].image
+            }
+        ];
+
+        function normalizeCart(items) {
+            if (!Array.isArray(items)) return [];
+            return items
+                .filter(entry => entry && typeof entry.name === 'string')
+                .map((entry, idx) => {
+                    const numericPrice = Number(entry.price);
+                    const numericQty = parseInt(entry.qty, 10);
+                    return {
+                        id: typeof entry.id === 'string' && entry.id.trim() ? entry.id : commande-${idx + 1},
+                        name: entry.name.trim(),
+                        category: typeof entry.category === 'string' && entry.category.trim() ? entry.category.trim() : 'Beauté',
+                        note: typeof entry.note === 'string' ? entry.note.trim() : '',
+                        price: Number.isFinite(numericPrice) && numericPrice >= 0 ? numericPrice : 0,
+                        qty: Number.isInteger(numericQty) && numericQty > 0 ? numericQty : 1,
+                        image: typeof entry.image === 'string' ? entry.image : ''
+                    };
+                });
+        }
+
+        function readCartFromStorage() {
+            try {
+                const stored = localStorage.getItem(CART_STORAGE_KEY);
+                if (stored === null) {
+                    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(starterCart));
+                    return starterCart.map(item => ({ ...item }));
+                }
+                return normalizeCart(JSON.parse(stored));
+            } catch (error) {
+                return starterCart.map(item => ({ ...item }));
+            }
+        }
+
+        function writeCartToStorage(items) {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+            } catch (error) {
+                // Ignorer si localStorage est inaccessible
+            }
+        }
+
+        function computeCartTotals(items) {
+            const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const freeDelivery = subtotal >= FREE_DELIVERY_MIN;
+            const delivery = items.length === 0 ? 0 : (freeDelivery ? 0 : DELIVERY_FEE);
+            const grandTotal = subtotal + delivery;
+            return { subtotal, freeDelivery, delivery, grandTotal };
+        }
+
+        let currentCart = readCartFromStorage();
+
+        function hideOrderMessage() {
+            const banner = document.getElementById('confirmationBanner');
+            if (banner) {
+                banner.classList.remove('visible');
+            }
+        }
+
+        function renderAddedTotalNotice() {
+            const box = document.getElementById('addedTotalBox');
+            if (!box) return;
+
+            try {
+                const raw = localStorage.getItem(LAST_TOTAL_KEY);
+                if (!raw) return;
+                const info = JSON.parse(raw);
+                if (info && typeof info.total === 'number') {
+                    box.textContent = Dernière commande ajoutée : ${info.label} — Nouveau total du panier : ${info.total} DT.;
+                    box.classList.add('visible');
+                }
+            } catch (error) {
+                // Ignorer si indisponible
+            }
+        }
+
+        function addOrderAndRedirect(productKey, noteText, qtyNumber) {
+            const baseProduct = catalogProducts[productKey];
+            if (!baseProduct) return;
+
+            const cleanNote = (noteText || '').trim();
+            const safeQty = Number.isInteger(qtyNumber) && qtyNumber > 0 ? qtyNumber : 1;
+            const compositeId = ${productKey}::${cleanNote.toLowerCase() || 'standard'};
+
+            const existingIndex = currentCart.findIndex(item => item.id === compositeId);
+            if (existingIndex !== -1) {
+                currentCart[existingIndex] = {
+                    ...currentCart[existingIndex],
+                    qty: currentCart[existingIndex].qty + safeQty
+                };
+            } else {
+                currentCart.push({
+                    id: compositeId,
+                    name: baseProduct.name,
+                    category: baseProduct.category,
+                    note: cleanNote,
+                    price: baseProduct.price,
+                    qty: safeQty,
+                    image: baseProduct.image
+                });
+            }
+
+            writeCartToStorage(currentCart);
+            const totals = computeCartTotals(currentCart);
+
+            try {
+                localStorage.setItem(LAST_TOTAL_KEY, JSON.stringify({
+                    label: ${safeQty} x ${baseProduct.name},
+                    total: totals.grandTotal
+                }));
+            } catch (error) {
+                // Ignorer si indisponible
+            }
+
+            updateCartInterface();
+            window.location.href = 'products.html';
+        }
+
+        function changeItemQty(itemId, delta) {
+            currentCart = currentCart
+                .map(item => item.id === itemId ? { ...item, qty: item.qty + delta } : item)
+                .filter(item => item.qty > 0);
+            writeCartToStorage(currentCart);
+            hideOrderMessage();
+            updateCartInterface();
+        }
+
+        function deleteCartItem(itemId) {
+            currentCart = currentCart.filter(item => item.id !== itemId);
+            writeCartToStorage(currentCart);
+            hideOrderMessage();
+            updateCartInterface();
+        }
+
+        function updateCartInterface() {
+            const listContainer = document.getElementById('cartItemsList');
+            const countLabel = document.getElementById('cartItemsCount');
+            const subtotalEl = document.getElementById('subtotalValue');
+            const shippingEl = document.getElementById('shippingValue');
+            const totalEl = document.getElementById('totalValue');
+            const deliveryInfo = document.getElementById('deliveryInfo');
+            const submitBtn = document.getElementById('submitOrderBtn');
+
+            const totalUnits = currentCart.reduce((acc, item) => acc + item.qty, 0);
+            countLabel.textContent = ${totalUnits} ${totalUnits > 1 ? 'articles' : 'article'};
+
+            if (currentCart.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-cart-box">
+                        <h3>Votre panier est vide</h3>
+                        <p>Utilisez le formulaire ci-dessus pour ajouter une commande ou parcourez nos collections.</p>
+                    </div>
+                `;
+                subtotalEl.textContent = '0 DT';
+                shippingEl.textContent = '0 DT';
+                totalEl.textContent = '0 DT';
+                deliveryInfo.textContent = 'Ajoutez des commandes pour calculer les frais de livraison.';
+                submitBtn.disabled = true;
+                return;
+            }
+
+            submitBtn.disabled = false;
+
+            listContainer.innerHTML = currentCart.map(item => {
+                const noteSuffix = item.note ?  • ${item.note} : '';
+                return `
+                    <article class="cart-row">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-details">
+                            <h3>${item.name}</h3>
+                            <div class="cart-category-line">${item.category}${noteSuffix} • ${item.price} DT</div>
+                            <div class="cart-actions-row">
+                                <div class="quantity-control">
+                                    <button type="button" class="quantity-btn" data-action="minus" data-id="${item.id}" aria-label="Réduire la quantité">-</button>
+                                    <span class="quantity-text">${item.qty}</span>
+                                    <button type="button" class="quantity-btn" data-action="plus" data-id="${item.id}" aria-label="Augmenter la quantité">+</button>
+                                </div>
+                                <button type="button" class="delete-item-btn" data-action="remove" data-id="${item.id}">Supprimer</button>
+                            </div>
+                        </div>
+                        <div class="cart-line-total">${item.price * item.qty} DT</div>
+                    </article>
+                `;
+            }).join('');
+
+            const { subtotal, freeDelivery, delivery, grandTotal } = computeCartTotals(currentCart);
+
+            subtotalEl.textContent = ${subtotal} DT;
+            shippingEl.textContent = freeDelivery ? 'Offerte' : ${delivery} DT;
+            totalEl.textContent = ${grandTotal} DT;
+
+            if (freeDelivery) {
+                deliveryInfo.textContent = 'Livraison offerte appliquée à votre commande.';
+            } else {
+                const missing = FREE_DELIVERY_MIN - subtotal;
+                deliveryInfo.textContent = Ajoutez ${missing} DT pour bénéficier de la livraison offerte.;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const addOrderForm = document.getElementById('addOrderForm');
+            const listContainer = document.getElementById('cartItemsList');
+            const orderForm = document.getElementById('orderForm');
+            const confirmationBanner = document.getElementById('confirmationBanner');
+
+            updateCartInterface();
+            renderAddedTotalNotice();
+
+            addOrderForm.addEventListener('submit', event => {
+                event.preventDefault();
+                const productKey = document.getElementById('orderProductSelect').value;
+                const noteText = document.getElementById('orderNoteInput').value;
+                const qtyNumber = parseInt(document.getElementById('orderQtyInput').value, 10);
+
+                addOrderAndRedirect(productKey, noteText, qtyNumber);
+            });
+
+            listContainer.addEventListener('click', event => {
+                const targetBtn = event.target.closest('[data-action][data-id]');
+                if (!targetBtn) return;
+
+                const action = targetBtn.dataset.action;
+                const itemId = targetBtn.dataset.id;
+
+                if (action === 'minus') {
+                    changeItemQty(itemId, -1);
+                } else if (action === 'plus') {
+                    changeItemQty(itemId, 1);
+                } else if (action === 'remove') {
+                    deleteCartItem(itemId);
+                }
+            });
+
+          const SUPABASE_URL = 'https://captbjzshysvnvyqpxqg.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE_PUBLISHABLE_KEY';
+
+async function sendOrderToSupabase(orderData) {
+    const response = await fetch(${SUPABASE_URL}/rest/v1/commandes, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': Bearer ${SUPABASE_ANON_KEY},
+            'Prefer': 'return=representation'
+        },
+        body: JSON.stringify(orderData)
+    });
+
+    if (!response.ok) {
+        throw new Error('Erreur lors de l’enregistrement de la commande');
+    }
+
+    return response.json();
+}
+
+orderForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (currentCart.length === 0) return;
+
+    const customerName = document.getElementById('customerName').value.trim();
+    const customerPhone = document.getElementById('customerPhone').value.trim();
+    const customerCity = document.getElementById('customerCity').value.trim();
+
+    const subtotal = currentCart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const deliveryFee = subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+    const total = subtotal + deliveryFee;
+
+    submitOrderBtn.disabled = true;
+
+    try {
+        await sendOrderToSupabase({
+            customer_name: customerName,
+            customer_phone: customerPhone,
+            customer_city: customerCity,
+            items: currentCart,
+            subtotal: subtotal,
+            delivery_fee: deliveryFee,
+            total: total
+        });
+
+        confirmationBanner.textContent = Merci ${customerName}, votre commande a bien été enregistrée.;
+        confirmationBanner.classList.add('visible');
+
+        currentCart = [];
+        writeCartToStorage(currentCart);
+        orderForm.reset();
+        updateCartInterface();
+    } catch (error) {
+        confirmationBanner.textContent = "Une erreur s'est produite lors de l'envoi de la commande.";
+        confirmationBanner.classList.add('visible');
+        submitOrderBtn.disabled = false;
+    }
+});
+    </script>
+
+</body>
+</html>

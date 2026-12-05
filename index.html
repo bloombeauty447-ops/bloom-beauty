@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOOM BEAUTY — Maison de Maquillage et Essentiels Beauté</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Mise en page éditoriale douce, rose poudré et chaleureuse */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            min-height: 76vh;
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-content {
+            padding: 72px 6% 72px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.6rem;
+            font-weight: 600;
+            line-height: 1.12;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            max-width: 520px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filled {
+            padding: 13px 26px;
+            background-color: var(--accent-rose);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--accent-rose);
+        }
+
+        .btn-outlined {
+            padding: 13px 26px;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid #dfd3c9;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            min-height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .featured-section {
+            padding: 76px 6%;
+            background-color: #ffffff;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-top: 8px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .featured-card {
+            border: 1px solid #ebe2da;
+            background-color: var(--bg-cream);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .featured-card-body {
+            padding: 22px;
+        }
+
+        .featured-card-body h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .featured-card-body p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bandeau d'annonce supérieur -->
+    <div class="announcement-bar">
+        Livraison offerte dès 120 DT d'achat • Nouvelle Collection Automne-Hiver
+    </div>
+
+    <!-- En-tête principal et barre de navigation -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">BLOOM BEAUTY</a>
+        <nav aria-label="Navigation principale">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="products.html">Collections</a></li>
+                <li><a href="panier.html">Panier</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="panier.html" class="header-cta">Panier</a>
+    </header>
+
+    <!-- Section principale de bienvenue -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="eyebrow">ÉDITION SIGNATURE</span>
+            <h1>Sublimez votre beauté avec élégance</h1>
+            <p>
+                Des textures veloutées, des pigments haute tenue et des nuances délicates
+                pensées pour révéler l'éclat naturel de chaque carnation.
+            </p>
+            <div class="hero-actions">
+                <a href="products.html" class="btn-filled">Découvrir la collection</a>
+                <a href="panier.html" class="btn-outlined">Panier</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Ambiance douce et raffinée des soins et maquillages Bloom Beauty">
+        </div>
+    </section>
+
+    <!-- Aperçu des univers phares -->
+    <section class="featured-section">
+        <div class="section-heading">
+            <span class="eyebrow">SÉLECTION DE LA MAISON</span>
+            <h2>Nos univers essentiels</h2>
+        </div>
+        <div class="featured-grid">
+            <article class="featured-card">
+                <img src="https://images.pexels.com/photos/2688970/pexels-photo-2688970.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nuances rosées délicates pour les lèvres et joues">
+                <div class="featured-card-body">
+                    <h3>Lèvres et Éclat</h3>
+                    <p>Rouges veloutés et gloss hydratants aux reflets rose doux et lumineux.</p>
+                </div>
+            </article>
+            <article class="featured-card">
+                <img src="https://images.pexels.com/photos/2113855/pexels-photo-2113855.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Palette rose pastel et nuances délicates pour les yeux">
+                <div class="featured-card-body">
+                    <h3>Regard Velours</h3>
+                    <p>Teintes rose poudré et nacrées faciles à estomper en douceur.</p>
+                </div>
+            </article>
+            <article class="featured-card">
+                <img src="https://images.pexels.com/photos/3785147/pexels-photo-3785147.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Flacon rose délicat et lumière apaisante pour le teint">
+                <div class="featured-card-body">
+                    <h3>Teint Lumière</h3>
+                    <p>Formules légères et satinées dans une atmosphère rose apaisante.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="luxury-footer">
+        <div class="footer-cols">
+            <div>
+                <div class="footer-brand">BLOOM BEAUTY</div>
+                <p>Maison de maquillage et essentiels beauté au design intemporel.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Collections</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="products.html?cat=levres">Lèvres et Gloss</a></li>
+                    <li><a href="products.html?cat=yeux">Palettes et Regard</a></li>
+                    <li><a href="products.html?cat=teint">Teint et Lumière</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            © 2026 BLOOM BEAUTY — Tous droits réservés.
+        </div>
+    </footer>
+
+</body>
+</html>

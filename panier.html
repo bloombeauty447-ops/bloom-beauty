@@ -681,8 +681,7 @@
                     const numericPrice = Number(entry.price);
                     const numericQty = parseInt(entry.qty, 10);
                     return {
-                        id: typeof entry.id === 'string' && entry.id.trim() ? entry.id : commande-${idx + 1},
-                        name: entry.name.trim(),
+                    id: typeof entry.id === 'string' && entry.id.trim() ? entry.id : 'commande-' + (idx + 1),                        name: entry.name.trim(),
                         category: typeof entry.category === 'string' && entry.category.trim() ? entry.category.trim() : 'Beauté',
                         note: typeof entry.note === 'string' ? entry.note.trim() : '',
                         price: Number.isFinite(numericPrice) && numericPrice >= 0 ? numericPrice : 0,

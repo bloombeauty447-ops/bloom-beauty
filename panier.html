@@ -776,7 +776,7 @@
 
             try {
                 localStorage.setItem(LAST_TOTAL_KEY, JSON.stringify({
-                    label: ${safeQty} x ${baseProduct.name},
+                    label: `${safeQty} x ${baseProduct.name}`,
                     total: totals.grandTotal
                 }));
             } catch (error) {

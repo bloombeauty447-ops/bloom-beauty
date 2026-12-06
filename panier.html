@@ -856,15 +856,15 @@
 
             const { subtotal, freeDelivery, delivery, grandTotal } = computeCartTotals(currentCart);
 
-            subtotalEl.textContent = ${subtotal} DT;
-            shippingEl.textContent = freeDelivery ? 'Offerte' : ${delivery} DT;
-            totalEl.textContent = ${grandTotal} DT;
+            subtotalEl.textContent = `${subtotal} DT`;
+            shippingEl.textContent = freeDelivery ? 'Offerte' : `${delivery} DT`;
+            totalEl.textContent = `${grandTotal} DT`;
 
             if (freeDelivery) {
                 deliveryInfo.textContent = 'Livraison offerte appliquée à votre commande.';
             } else {
                 const missing = FREE_DELIVERY_MIN - subtotal;
-                deliveryInfo.textContent = Ajoutez ${missing} DT pour bénéficier de la livraison offerte.;
+                deliveryInfo.textContent = `Ajoutez ${missing} DT pour bénéficier de la livraison offerte.`;
             }
         }
 

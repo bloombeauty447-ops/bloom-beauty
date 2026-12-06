@@ -751,7 +751,7 @@
 
             const cleanNote = (noteText || '').trim();
             const safeQty = Number.isInteger(qtyNumber) && qtyNumber > 0 ? qtyNumber : 1;
-            const compositeId = ${productKey}::${cleanNote.toLowerCase() || 'standard'};
+            const compositeId = `${productKey}::${cleanNote.toLowerCase() || 'standard'}`;
 
             const existingIndex = currentCart.findIndex(item => item.id === compositeId);
             if (existingIndex !== -1) {

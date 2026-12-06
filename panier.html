@@ -813,7 +813,7 @@
             const submitBtn = document.getElementById('submitOrderBtn');
 
             const totalUnits = currentCart.reduce((acc, item) => acc + item.qty, 0);
-            countLabel.textContent = ${totalUnits} ${totalUnits > 1 ? 'articles' : 'article'};
+            countLabel.textContent = `${totalUnits} ${totalUnits > 1 ? 'articles' : 'article'}`;
 
             if (currentCart.length === 0) {
                 listContainer.innerHTML = `
@@ -833,7 +833,7 @@
             submitBtn.disabled = false;
 
             listContainer.innerHTML = currentCart.map(item => {
-                const noteSuffix = item.note ?  • ${item.note} : '';
+                const noteSuffix = item.note ? ` • ${item.note}` : '';
                 return `
                     <article class="cart-row">
                         <img src="${item.image}" alt="${item.name}">

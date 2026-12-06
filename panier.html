@@ -947,7 +947,7 @@ orderForm.addEventListener('submit', async event => {
             subtotal: subtotal,
             delivery_fee: deliveryFee,
             total: total
-        }));
+        });
 
         confirmationBanner.textContent = `Merci ${customerName}, votre commande a bien été enregistrée.`;
         confirmationBanner.classList.add('visible');

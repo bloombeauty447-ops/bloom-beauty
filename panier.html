@@ -738,8 +738,7 @@
                 if (!raw) return;
                 const info = JSON.parse(raw);
                 if (info && typeof info.total === 'number') {
-                    box.textContent = Dernière commande ajoutée : ${info.label} — Nouveau total du panier : ${info.total} DT.;
-                    box.classList.add('visible');
+                  box.textContent = `Dernière commande ajoutée : ${info.label} — Nouveau total du panier : ${info.total} DT`;                    box.classList.add('visible');
                 }
             } catch (error) {
                 // Ignorer si indisponible

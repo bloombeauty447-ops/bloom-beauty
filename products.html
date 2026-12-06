@@ -415,7 +415,7 @@
         function renderCartTotal() {
             const totalEl = document.getElementById('cartTotalDisplay');
             if (!totalEl) return;
-            totalEl.textContent = Total du panier : ${computeTotal(readCart())} DT;
+            totalEl.textContent = Total du panier : `${computeTotal(readCart())} DT`;
         }
 
         function addAndGoToPanier(btn) {
